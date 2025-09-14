@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Career Roadmap - AI Career Navigator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .roadmap-page {
+      padding: 100px 20px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #f8f9fa;
+      min-height: 100vh;
+    }
+    
+    .roadmap-header {
+      text-align: center;
+      margin-bottom: 60px;
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    
+    .roadmap-header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+    
+    .roadmap-header p {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .roadmap-overview {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 40px;
+    }
+    
+    .roadmap-overview h2 {
+      color: #235347;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .phase-card {
+      background: #235347;
+      color: white;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .phase-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #0B2B26;
+    }
+    
+    .phase-number {
+      background: #051F20;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-weight: 600;
+    }
+    
+    .phase-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    .phase-duration {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    .section {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 40px;
+    }
+    
+    .section h2 {
+      color: #235347;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      border-bottom: 3px solid #051F20;
+      padding-bottom: 10px;
+    }
+    
+    .section h3 {
+      color: #0B2B26;
+      font-size: 1.5rem;
+      margin: 30px 0 20px;
+    }
+    
+    .section h4 {
+      color: #235347;
+      font-size: 1.2rem;
+      margin: 25px 0 15px;
+    }
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .skill-category {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 4px solid #051F20;
+    }
+    
+    .skill-category h4 {
+      color: #235347;
+      margin-bottom: 15px;
+    }
+    
+    .skill-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .skill-list li {
+      padding: 5px 0;
+      color: #666;
+    }
+    
+    .skill-list li::before {
+      content: '🔒';
+      margin-right: 8px;
+    }
+    
+    .milestone {
+      background: #e8f5e8;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px 0;
+      border-left: 4px solid #4CAF50;
+    }
+    
+    .milestone h4 {
+      color: #235347;
+      margin-bottom: 10px;
+    }
+    
+    .project-idea {
+      background: #f0f8ff;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px 0;
+      border-left: 4px solid #051F20;
+    }
+    
+    .project-idea h4 {
+      color: #235347;
+      margin-bottom: 10px;
+    }
+    
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #051F20;
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -22px;
+      top: 25px;
+      width: 12px;
+      height: 12px;
+      background: #051F20;
+      border-radius: 50%;
+    }
+    
+    .timeline-week {
+      background: #235347;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    
+    .checklist {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px 0;
+    }
+    
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+    
+    .checklist-item input[type="checkbox"] {
+      margin-right: 12px;
+      transform: scale(1.2);
+    }
+    
+    .warning-box {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    
+    .warning-box h4 {
+      color: #856404;
+      margin-bottom: 10px;
+    }
+    
+    .certification-box {
+      background: #e8f5e8;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px 0;
+      border-left: 4px solid #4CAF50;
+    }
+    
+    .certification-box h4 {
+      color: #235347;
+      margin-bottom: 10px;
+    }
+    
+    .back-to-careers {
+      text-align: center;
+      margin-top: 40px;
+    }
+    
+    .back-to-careers a {
+      background: #051F20;
+      color: white;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .back-to-careers a:hover {
+      background: #0B2B26;
+      transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+      .roadmap-page {
+        padding: 80px 15px 40px;
+      }
+      
+      .roadmap-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .phases-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">AI Career Navigator</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="career.html">Careers</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="cybersecurity-roadmap.html" class="active">Cybersecurity</a></li>
+        <li><a href="assessment.html" class="btn-primary">Start</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Cybersecurity Roadmap Page -->
+  <section class="roadmap-page">
+    <div class="roadmap-header">
+      <h1>🛡️ Cybersecurity Career Roadmap</h1>
+      <p>Your complete step-by-step guide to becoming a Cybersecurity Analyst and Ethical Hacker. From foundations to advanced penetration testing expertise.</p>
+    </div>
+
+    <!-- Roadmap Overview -->
+    <div class="roadmap-overview">
+      <h2>🎯 Roadmap Overview</h2>
+      <div class="phases-grid">
+        <div class="phase-card">
+          <div class="phase-number">1</div>
+          <div class="phase-title">Foundations</div>
+          <div class="phase-duration">4-5 months</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-number">2</div>
+          <div class="phase-title">Core Ethical Hacking</div>
+          <div class="phase-duration">5-6 months</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-number">3</div>
+          <div class="phase-title">Advanced Skills</div>
+          <div class="phase-duration">4-5 months</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-number">4</div>
+          <div class="phase-title">Professional Growth</div>
+          <div class="phase-duration">Ongoing</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 1: Foundations -->
+    <div class="section">
+      <h2>🔐 Phase 1: Foundations (Months 1-5)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Build strong technical foundations in networking, operating systems, and basic security concepts.</p>
+      
+      <h3>📖 Skills to Learn</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Networking Fundamentals</h4>
+          <ul class="skill-list">
+            <li>TCP/IP protocols</li>
+            <li>OSI model</li>
+            <li>Network topologies</li>
+            <li>Firewalls & routers</li>
+            <li>DNS & DHCP</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Operating Systems</h4>
+          <ul class="skill-list">
+            <li>Linux command line</li>
+            <li>Windows administration</li>
+            <li>File systems & permissions</li>
+            <li>Process management</li>
+            <li>System monitoring</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Programming & Scripting</h4>
+          <ul class="skill-list">
+            <li>Python basics</li>
+            <li>Bash scripting</li>
+            <li>PowerShell</li>
+            <li>Regular expressions</li>
+            <li>Web technologies (HTML, CSS, JS)</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Security Fundamentals</h4>
+          <ul class="skill-list">
+            <li>CIA triad</li>
+            <li>Risk assessment</li>
+            <li>Vulnerability management</li>
+            <li>Security policies</li>
+            <li>Incident response basics</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 Milestones</h3>
+      <div class="milestone">
+        <h4>Month 1-2: Technical Foundations</h4>
+        <p>Complete Network+ and Linux+ courses, set up home lab with virtual machines</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 3-4: Programming & Security</h4>
+        <p>Learn Python and bash scripting, complete Security+ certification</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 5: First Security Project</h4>
+        <p>Build a network monitoring tool and document security assessment</p>
+      </div>
+
+      <h3>💡 Project Ideas</h3>
+      <div class="project-idea">
+        <h4>Beginner: Network Scanner</h4>
+        <p>Create a Python script to scan network ports and identify open services</p>
+      </div>
+      <div class="project-idea">
+        <h4>Intermediate: Log Analysis Tool</h4>
+        <p>Build a tool to analyze system logs and detect suspicious activities</p>
+      </div>
+
+      <h3>📜 Certifications</h3>
+      <div class="certification-box">
+        <h4>CompTIA Security+</h4>
+        <p>Foundation-level security certification covering basic security concepts, threats, and vulnerabilities</p>
+      </div>
+    </div>
+
+    <!-- Phase 2: Core Ethical Hacking -->
+    <div class="section">
+      <h2>⚔️ Phase 2: Core Ethical Hacking (Months 6-11)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Master penetration testing methodologies, ethical hacking tools, and vulnerability assessment techniques.</p>
+      
+      <h3>📖 Skills to Learn</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Penetration Testing</h4>
+          <ul class="skill-list">
+            <li>Reconnaissance & footprinting</li>
+            <li>Vulnerability scanning</li>
+            <li>Exploitation techniques</li>
+            <li>Post-exploitation</li>
+            <li>Reporting & documentation</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Ethical Hacking Tools</h4>
+          <ul class="skill-list">
+            <li>Nmap & network scanning</li>
+            <li>Metasploit framework</li>
+            <li>Burp Suite for web testing</li>
+            <li>Wireshark for traffic analysis</li>
+            <li>John the Ripper for password cracking</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Web Application Security</h4>
+          <ul class="skill-list">
+            <li>OWASP Top 10</li>
+            <li>SQL injection</li>
+            <li>XSS & CSRF attacks</li>
+            <li>Authentication bypass</li>
+            <li>Session management</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Network Security</h4>
+          <ul class="skill-list">
+            <li>Wireless security testing</li>
+            <li>Network protocol attacks</li>
+            <li>Man-in-the-middle attacks</li>
+            <li>DNS spoofing</li>
+            <li>ARP poisoning</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 Milestones</h3>
+      <div class="milestone">
+        <h4>Month 6-7: Penetration Testing Basics</h4>
+        <p>Complete CEH course, practice on vulnerable VMs (Metasploitable, DVWA)</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 8-9: Advanced Tools & Techniques</h4>
+        <p>Master Metasploit, Burp Suite, participate in 5+ CTF competitions</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 10-11: Real-world Practice</h4>
+        <p>Complete 3 penetration testing projects, start bug bounty hunting</p>
+      </div>
+
+      <h3>💡 Project Ideas</h3>
+      <div class="project-idea">
+        <h4>Intermediate: Vulnerability Assessment</h4>
+        <p>Conduct a comprehensive security assessment of a test environment and create detailed reports</p>
+      </div>
+      <div class="project-idea">
+        <h4>Advanced: Custom Exploit Development</h4>
+        <p>Develop custom exploits for known vulnerabilities and create proof-of-concept code</p>
+      </div>
+
+      <h3>📜 Certifications</h3>
+      <div class="certification-box">
+        <h4>Certified Ethical Hacker (CEH)</h4>
+        <p>Comprehensive ethical hacking certification covering penetration testing methodologies and tools</p>
+      </div>
+    </div>
+
+    <!-- Phase 3: Advanced Skills -->
+    <div class="section">
+      <h2>🚀 Phase 3: Advanced Skills (Months 12-16)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Develop expertise in advanced security domains, forensics, and specialized attack vectors.</p>
+      
+      <h3>📖 Skills to Learn</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Digital Forensics</h4>
+          <ul class="skill-list">
+            <li>Disk imaging & analysis</li>
+            <li>Memory forensics</li>
+            <li>Network forensics</li>
+            <li>Mobile device forensics</li>
+            <li>Evidence handling</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Cloud Security</h4>
+          <ul class="skill-list">
+            <li>AWS security best practices</li>
+            <li>Azure security</li>
+            <li>Container security</li>
+            <li>Serverless security</li>
+            <li>Cloud penetration testing</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Advanced Exploitation</h4>
+          <ul class="skill-list">
+            <li>Buffer overflow attacks</li>
+            <li>ROP & JOP chains</li>
+            <li>Kernel exploitation</li>
+            <li>Mobile app security</li>
+            <li>IoT security testing</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Red Team Operations</h4>
+          <ul class="skill-list">
+            <li>Advanced persistent threats</li>
+            <li>Social engineering</li>
+            <li>Physical security testing</li>
+            <li>Adversary simulation</li>
+            <li>Purple team exercises</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 Milestones</h3>
+      <div class="milestone">
+        <h4>Month 12-13: Specialization</h4>
+        <p>Choose specialization (web app, network, cloud), complete advanced courses</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 14-15: Advanced Certifications</h4>
+        <p>Earn OSCP or similar advanced certification, lead security assessments</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 16: Professional Portfolio</h4>
+        <p>Build comprehensive portfolio with advanced projects and research</p>
+      </div>
+
+      <h3>💡 Project Ideas</h3>
+      <div class="project-idea">
+        <h4>Advanced: Security Research</h4>
+        <p>Conduct original security research and publish findings or create new security tools</p>
+      </div>
+      <div class="project-idea">
+        <h4>Production-Ready: Security Automation</h4>
+        <p>Build automated security testing pipeline for continuous security assessment</p>
+      </div>
+
+      <h3>📜 Certifications</h3>
+      <div class="certification-box">
+        <h4>Offensive Security Certified Professional (OSCP)</h4>
+        <p>Hands-on penetration testing certification with practical exam</p>
+      </div>
+    </div>
+
+    <!-- Phase 4: Professional Growth -->
+    <div class="section">
+      <h2>📈 Phase 4: Professional Growth (Ongoing)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Advance to senior roles, develop leadership skills, and contribute to the security community.</p>
+      
+      <h3>📖 Skills to Learn</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Leadership & Management</h4>
+          <ul class="skill-list">
+            <li>Team leadership</li>
+            <li>Project management</li>
+            <li>Security program development</li>
+            <li>Risk management</li>
+            <li>Stakeholder communication</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Advanced Security</h4>
+          <ul class="skill-list">
+            <li>Security architecture</li>
+            <li>Compliance frameworks</li>
+            <li>Threat intelligence</li>
+            <li>Security operations</li>
+            <li>Incident response</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Business Skills</h4>
+          <ul class="skill-list">
+            <li>Security strategy</li>
+            <li>Budget planning</li>
+            <li>Vendor management</li>
+            <li>Business continuity</li>
+            <li>Executive reporting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weekly Study Plan -->
+    <div class="section">
+      <h2>📅 Weekly Study Plan Template (10-15 hours/week)</h2>
+      
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-week">Week 1-4: Networking & OS</div>
+          <h4>Monday-Wednesday (5 hours)</h4>
+          <p>Networking fundamentals: TCP/IP, OSI model, network protocols</p>
+          <h4>Thursday-Friday (3 hours)</h4>
+          <p>Linux command line, system administration, file permissions</p>
+          <h4>Weekend (2-3 hours)</h4>
+          <p>Lab setup: Virtual machines, network simulation tools</p>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-week">Week 5-8: Programming & Security</div>
+          <h4>Monday-Wednesday (5 hours)</h4>
+          <p>Python programming, bash scripting, security concepts</p>
+          <h4>Thursday-Friday (3 hours)</h4>
+          <p>Security+ certification study, vulnerability assessment</p>
+          <h4>Weekend (2-3 hours)</h4>
+          <p>First security project: Network scanner development</p>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-week">Week 9-16: Ethical Hacking</div>
+          <h4>Monday-Wednesday (5 hours)</h4>
+          <p>Penetration testing methodologies, CEH certification</p>
+          <h4>Thursday-Friday (3 hours)</h4>
+          <p>Tool mastery: Metasploit, Burp Suite, Nmap</p>
+          <h4>Weekend (2-3 hours)</h4>
+          <p>CTF competitions, vulnerable VM practice</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Portfolio & Job Prep -->
+    <div class="section">
+      <h2>💼 Portfolio & Job Preparation Checklist</h2>
+      
+      <div class="checklist">
+        <h3>📁 GitHub Portfolio</h3>
+        <div class="checklist-item">
+          <input type="checkbox" id="github-security">
+          <label for="github-security">Security-focused GitHub profile with clear README</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="security-tools">
+          <label for="security-tools">Custom security tools and scripts</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="vulnerability-reports">
+          <label for="vulnerability-reports">Detailed vulnerability assessment reports</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="ctf-writeups">
+          <label for="ctf-writeups">CTF competition writeups and solutions</label>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <h3>🏆 Certifications & Achievements</h3>
+        <div class="checklist-item">
+          <input type="checkbox" id="security-plus">
+          <label for="security-plus">CompTIA Security+ certification</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="ceh-cert">
+          <label for="ceh-cert">Certified Ethical Hacker (CEH)</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="oscp-cert">
+          <label for="oscp-cert">OSCP or equivalent advanced certification</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="bug-bounty">
+          <label for="bug-bounty">Bug bounty program participation</label>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <h3>🎯 Interview Preparation</h3>
+        <div class="checklist-item">
+          <input type="checkbox" id="technical-knowledge">
+          <label for="technical-knowledge">Master security concepts and attack vectors</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="practical-demos">
+          <label for="practical-demos">Prepare live demonstrations of security tools</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="scenario-practice">
+          <label for="scenario-practice">Practice incident response scenarios</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="communication-skills">
+          <label for="communication-skills">Develop technical communication skills</label>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <h3>🌐 Professional Networking</h3>
+        <div class="checklist-item">
+          <input type="checkbox" id="linkedin-profile">
+          <label for="linkedin-profile">Professional LinkedIn profile with security focus</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="security-community">
+          <label for="security-community">Join security communities and forums</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="conference-attendance">
+          <label for="conference-attendance">Attend security conferences and meetups</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="blog-writing">
+          <label for="blog-writing">Write technical blog posts about security topics</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common Mistakes & Progress Tracking -->
+    <div class="section">
+      <h2>⚠️ Common Mistakes to Avoid</h2>
+      
+      <div class="warning-box">
+        <h4>🚫 Skipping Fundamentals</h4>
+        <p>Don't jump straight to advanced tools without understanding networking and operating systems. Strong foundations are crucial for effective security work.</p>
+      </div>
+      
+      <div class="warning-box">
+        <h4>🚫 Tool Dependency</h4>
+        <p>Don't rely solely on automated tools. Understanding the underlying concepts and manual techniques is essential for real-world scenarios.</p>
+      </div>
+      
+      <div class="warning-box">
+        <h4>🚫 Poor Documentation</h4>
+        <p>Always document your findings, methodologies, and recommendations. Clear communication is vital in security roles.</p>
+      </div>
+      
+      <div class="warning-box">
+        <h4>🚫 Ignoring Legal Aspects</h4>
+        <p>Always ensure you have proper authorization before testing systems. Unauthorized testing can have serious legal consequences.</p>
+      </div>
+      
+      <div class="warning-box">
+        <h4>🚫 Not Staying Updated</h4>
+        <p>Cybersecurity is constantly evolving. Stay updated with latest threats, vulnerabilities, and security trends.</p>
+      </div>
+
+      <h3>📊 Progress Tracking Metrics</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Technical Progress</h4>
+          <ul class="skill-list">
+            <li>Number of vulnerabilities found</li>
+            <li>CTF competition rankings</li>
+            <li>Bug bounty earnings</li>
+            <li>Security tools developed</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Learning Progress</h4>
+          <ul class="skill-list">
+            <li>Certifications earned</li>
+            <li>Courses completed</li>
+            <li>Books read</li>
+            <li>Lab hours completed</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Career Progress</h4>
+          <ul class="skill-list">
+            <li>Security assessments conducted</li>
+            <li>Professional connections made</li>
+            <li>Conference presentations given</li>
+            <li>Research papers published</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="back-to-careers">
+      <a href="career.html">
+        <i class="fas fa-arrow-left"></i>
+        Back to Career Options
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>AI Career Navigator</h4>
+        <p>Your trusted partner in AI career development</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="career.html">Careers</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="cybersecurity-roadmap.html">Cybersecurity</a></li>
+          <li><a href="assessment.html">Assessment</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>hello@aicareernavigator.com</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 AI Career Navigator. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Add interactive functionality for checkboxes
+    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        if (this.checked) {
+          this.parentElement.style.textDecoration = 'line-through';
+          this.parentElement.style.opacity = '0.7';
+        } else {
+          this.parentElement.style.textDecoration = 'none';
+          this.parentElement.style.opacity = '1';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

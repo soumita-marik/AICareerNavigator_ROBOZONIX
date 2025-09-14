@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features - AI Career Navigator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .features-page {
+      padding: 100px 20px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      min-height: 100vh;
+    }
+    
+    .features-header {
+      text-align: center;
+      margin-bottom: 80px;
+      background: white;
+      padding: 60px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .features-header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #235347, #4a7c59);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .features-header p {
+      font-size: 1.3rem;
+      color: #666;
+      max-width: 800px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+    }
+    
+    .features-stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 40px;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #235347;
+      display: block;
+    }
+    
+    .stat-label {
+      font-size: 1rem;
+      color: #666;
+      margin-top: 5px;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      margin-bottom: 80px;
+    }
+    
+    .feature-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      border-color: #235347;
+    }
+    
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #235347, #4a7c59);
+    }
+    
+    .feature-icon {
+      font-size: 3.5rem;
+      color: #235347;
+      margin-bottom: 25px;
+      display: block;
+      transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1);
+    }
+    
+    .feature-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+    
+    .feature-description {
+      color: #666;
+      margin-bottom: 25px;
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+    
+    .feature-benefits {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .feature-benefits li {
+      padding: 8px 0;
+      color: #555;
+      position: relative;
+      padding-left: 25px;
+    }
+    
+    .feature-benefits li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #235347;
+      font-weight: bold;
+    }
+    
+    .feature-cta {
+      background: #235347;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+    }
+    
+    .feature-cta:hover {
+      background: #1a3d35;
+      transform: translateY(-2px);
+    }
+    
+    .detailed-features {
+      background: white;
+      padding: 60px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      margin-bottom: 60px;
+    }
+    
+    .detailed-features h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .feature-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+    
+    .category-section {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 15px;
+      border-left: 5px solid #235347;
+    }
+    
+    .category-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .category-icon {
+      font-size: 1.5rem;
+      color: #235347;
+    }
+    
+    .category-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .category-features li {
+      padding: 10px 0;
+      color: #555;
+      border-bottom: 1px solid #e9ecef;
+      position: relative;
+      padding-left: 25px;
+    }
+    
+    .category-features li:last-child {
+      border-bottom: none;
+    }
+    
+    .category-features li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #235347;
+      font-weight: bold;
+    }
+    
+    .testimonial-section {
+      background: linear-gradient(135deg, #235347 0%, #4a7c59 100%);
+      color: white;
+      padding: 60px 40px;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .testimonial-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+    
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .testimonial-author {
+      font-weight: 600;
+      opacity: 0.9;
+    }
+    
+    .cta-section {
+      background: white;
+      padding: 60px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    
+    .cta-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+    
+    .cta-section p {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn-primary {
+      background: #235347;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn-primary:hover {
+      background: #1a3d35;
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: #235347;
+      padding: 15px 30px;
+      border: 2px solid #235347;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn-secondary:hover {
+      background: #235347;
+      color: white;
+    }
+    
+    @media (max-width: 768px) {
+      .features-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .features-stats {
+        flex-direction: column;
+        gap: 30px;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">AI Career Navigator</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html" class="active">Features</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="assessment.html">Assessment</a></li>
+        <li><a href="#" onclick="showSignUpModal()" class="btn-secondary">Sign Up</a></li>
+        <li><a href="#" onclick="showLoginModal()" class="btn-primary">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="features-page">
+    <div class="features-header">
+      <h1>Powerful Features for Your AI Career Journey</h1>
+      <p>Discover how AI Career Navigator's comprehensive suite of tools and resources can accelerate your career growth in artificial intelligence and related fields.</p>
+      
+      <div class="features-stats">
+        <div class="stat-item">
+          <span class="stat-number">50K+</span>
+          <span class="stat-label">Professionals Helped</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">95%</span>
+          <span class="stat-label">Success Rate</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">200+</span>
+          <span class="stat-label">Career Paths</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">1000+</span>
+          <span class="stat-label">Learning Resources</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Features Grid -->
+    <div class="features-grid">
+      <div class="feature-card">
+        <i class="fas fa-bullseye feature-icon"></i>
+        <h3 class="feature-title">Personalized Career Assessment</h3>
+        <p class="feature-description">Take our comprehensive AI-powered assessment to discover your ideal career path based on your skills, interests, and goals.</p>
+        <ul class="feature-benefits">
+          <li>AI-powered career matching algorithm</li>
+          <li>Detailed skill gap analysis</li>
+          <li>Personalized recommendations</li>
+          <li>Progress tracking and updates</li>
+        </ul>
+        <a href="assessment.html" class="feature-cta">Start Assessment</a>
+      </div>
+
+      <div class="feature-card">
+        <i class="fas fa-chart-line feature-icon"></i>
+        <h3 class="feature-title">Skill Gap Analysis</h3>
+        <p class="feature-description">Identify exactly what skills you need to develop for your target AI career with our detailed skill gap analysis.</p>
+        <ul class="feature-benefits">
+          <li>Comprehensive skill mapping</li>
+          <li>Learning priority recommendations</li>
+          <li>Skill development timeline</li>
+          <li>Progress monitoring tools</li>
+        </ul>
+        <a href="assessment.html" class="feature-cta">Analyze Skills</a>
+      </div>
+
+      <div class="feature-card">
+        <i class="fas fa-graduation-cap feature-icon"></i>
+        <h3 class="feature-title">Curated Learning Resources</h3>
+        <p class="feature-description">Access thousands of hand-picked courses, tutorials, and resources from top platforms to upskill effectively.</p>
+        <ul class="feature-benefits">
+          <li>Curated from top learning platforms</li>
+          <li>Career-specific resource collections</li>
+          <li>Difficulty level categorization</li>
+          <li>Bookmark and track progress</li>
+        </ul>
+        <a href="careers.html" class="feature-cta">Explore Resources</a>
+      </div>
+
+      <div class="feature-card">
+        <i class="fas fa-route feature-icon"></i>
+        <h3 class="feature-title">Detailed Career Roadmaps</h3>
+        <p class="feature-description">Get step-by-step roadmaps for 200+ AI and tech careers with clear milestones and learning paths.</p>
+        <ul class="feature-benefits">
+          <li>Step-by-step career progression</li>
+          <li>Industry-specific roadmaps</li>
+          <li>Timeline and milestone tracking</li>
+          <li>Real-world project suggestions</li>
+        </ul>
+        <a href="careers.html" class="feature-cta">View Roadmaps</a>
+      </div>
+
+      <div class="feature-card">
+        <i class="fas fa-user feature-icon"></i>
+        <h3 class="feature-title">Personal Profile & Progress</h3>
+        <p class="feature-description">Track your career journey with a comprehensive profile that stores your progress, goals, and achievements.</p>
+        <ul class="feature-benefits">
+          <li>Personalized dashboard</li>
+          <li>Progress tracking and analytics</li>
+          <li>Goal setting and monitoring</li>
+          <li>Achievement badges and milestones</li>
+        </ul>
+        <a href="profile.html" class="feature-cta">View Profile</a>
+      </div>
+
+      <div class="feature-card">
+        <i class="fas fa-bookmark feature-icon"></i>
+        <h3 class="feature-title">Resource Bookmarking</h3>
+        <p class="feature-description">Save and organize your favorite learning resources, courses, and career information for easy access.</p>
+        <ul class="feature-benefits">
+          <li>Save resources for later</li>
+          <li>Organize by categories</li>
+          <li>Quick access to saved items</li>
+          <li>Sync across devices</li>
+        </ul>
+        <a href="profile.html" class="feature-cta">Manage Bookmarks</a>
+      </div>
+    </div>
+
+    <!-- Detailed Features Section -->
+    <div class="detailed-features">
+      <h2>Comprehensive Feature Categories</h2>
+      <div class="feature-categories">
+        <div class="category-section">
+          <h3 class="category-title">
+            <i class="fas fa-brain category-icon"></i>
+            AI & Machine Learning
+          </h3>
+          <ul class="category-features">
+            <li>Data Science career paths and roadmaps</li>
+            <li>Machine Learning Engineering guidance</li>
+            <li>AI Product Management strategies</li>
+            <li>Deep Learning specialization tracks</li>
+            <li>MLOps and deployment best practices</li>
+            <li>AI Research career opportunities</li>
+          </ul>
+        </div>
+
+        <div class="category-section">
+          <h3 class="category-title">
+            <i class="fas fa-code category-icon"></i>
+            Technology & Development
+          </h3>
+          <ul class="category-features">
+            <li>Cybersecurity career progression</li>
+            <li>DevOps and Cloud Engineering paths</li>
+            <li>UX/UI Design for tech products</li>
+            <li>Software Engineering specializations</li>
+            <li>Full-stack development tracks</li>
+            <li>Mobile app development careers</li>
+          </ul>
+        </div>
+
+        <div class="category-section">
+          <h3 class="category-title">
+            <i class="fas fa-chart-bar category-icon"></i>
+            Business & Strategy
+          </h3>
+          <ul class="category-features">
+            <li>Digital Marketing strategies</li>
+            <li>E-commerce optimization</li>
+            <li>Product Management frameworks</li>
+            <li>Business Analytics careers</li>
+            <li>Growth Marketing techniques</li>
+            <li>Content Strategy development</li>
+          </ul>
+        </div>
+
+        <div class="category-section">
+          <h3 class="category-title">
+            <i class="fas fa-rocket category-icon"></i>
+            Emerging Fields
+          </h3>
+          <ul class="category-features">
+            <li>Sustainability technology careers</li>
+            <li>EdTech innovation opportunities</li>
+            <li>Applied Mathematics applications</li>
+            <li>Niche technology specializations</li>
+            <li>Future-ready skill development</li>
+            <li>Innovation and entrepreneurship</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="testimonial-section">
+      <h2>What Our Users Say</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"The personalized assessment helped me discover my passion for ML Engineering. The roadmap was incredibly detailed and practical."</p>
+          <p class="testimonial-author">- Sarah Chen, ML Engineer at Google</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"I transitioned from marketing to AI Product Management using their career guidance. The resources were spot-on and up-to-date."</p>
+          <p class="testimonial-author">- Michael Rodriguez, AI PM at Microsoft</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"The skill gap analysis was a game-changer. It showed me exactly what I needed to learn to advance my data science career."</p>
+          <p class="testimonial-author">- Priya Sharma, Data Scientist at Amazon</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <h2>Ready to Start Your AI Career Journey?</h2>
+      <p>Join thousands of professionals who have successfully advanced their careers with our comprehensive AI Career Navigator platform.</p>
+      <div class="cta-buttons">
+        <a href="assessment.html" class="btn-primary">Start Your Assessment</a>
+        <a href="careers.html" class="btn-secondary">Explore Careers</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>AI Career Navigator</h4>
+        <p>Your trusted partner in AI career development</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="assessment.html">Assessment</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>hello@aicareernavigator.com</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 AI Career Navigator. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Add animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all feature cards
+    document.querySelectorAll('.feature-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>
+

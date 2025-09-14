@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Results - AI Career Navigator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo"><a href="index.html" style="color: white; text-decoration: none;">AI Career Navigator</a></h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#careers">Careers</a></li>
+        <li><a href="profile.html" class="btn-primary">Profile</a></li>
+        <li><a href="#" onclick="logout()" class="btn-secondary">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Results Section -->
+  <section class="results-section">
+    <div class="results-container">
+      <!-- Career Result Card -->
+      <div class="career-result-card">
+        <div class="career-header">
+          <div class="career-icon">
+            <i class="fas fa-trophy"></i>
+          </div>
+          <h2 id="careerTitle">Your Recommended Career</h2>
+          <p id="careerDescription">Based on your assessment, here's your ideal AI career path</p>
+        </div>
+
+        <div class="career-details">
+          <div class="career-info">
+            <h3 id="recommendedCareer">Data Scientist</h3>
+            <p id="careerSummary">Analyze complex data to drive business decisions and build predictive models</p>
+            <div class="career-stats">
+              <div class="career-stat">
+                <span class="stat-label">Salary Range</span>
+                <span class="stat-value" id="salaryRange">₹8,00,000 - ₹14,00,000</span>
+              </div>
+              <div class="career-stat">
+                <span class="stat-label">Experience Level</span>
+                <span class="stat-value" id="experienceLevel">Entry to Senior</span>
+              </div>
+              <div class="career-stat">
+                <span class="stat-label">Growth Rate</span>
+                <span class="stat-value" id="growthRate">25% annually</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning Resources Section -->
+      <div class="resources-section">
+        <div class="section-header">
+          <h3><i class="fas fa-graduation-cap"></i> Recommended Learning Resources</h3>
+          <p>Curated courses and materials to help you excel in your AI career</p>
+        </div>
+
+        <div class="resources-grid" id="resourcesGrid">
+          <!-- Resources will be loaded dynamically -->
+          <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading resources...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookmarks Section -->
+      <div class="bookmarks-section">
+        <div class="section-header">
+          <h3><i class="fas fa-bookmark"></i> Your Saved Resources</h3>
+          <p>Resources you've bookmarked for later learning</p>
+        </div>
+
+        <div class="bookmarks-grid" id="bookmarksGrid">
+          <!-- Bookmarks will be loaded dynamically -->
+          <div class="empty-state" id="emptyBookmarks" style="display: none;">
+            <i class="fas fa-bookmark"></i>
+            <p>No bookmarked resources yet. Save some resources to see them here!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="results-actions">
+        <a href="assessment.html" class="btn-secondary-action">
+          <i class="fas fa-redo"></i>
+          Retake Assessment
+        </a>
+        <a href="profile.html" class="btn-primary-action">
+          <i class="fas fa-user"></i>
+          View Profile
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Check if user is logged in
+    function checkUserLogin() {
+      const user = localStorage.getItem('currentUser');
+      if (!user) {
+        window.location.href = 'login.html';
+        return null;
+      }
+      return JSON.parse(user);
+    }
+
+    // Mock career recommendations based on user category
+    const careerRecommendations = {
+      'school': {
+        career: 'Data Scientist',
+        description: 'Start your journey in AI with data science fundamentals',
+        salary: '₹6,00,000 - ₹12,00,000',
+        experience: 'Entry Level',
+        growth: '30% annually'
+      },
+      'college': {
+        career: 'ML Engineer',
+        description: 'Build and deploy machine learning systems in production',
+        salary: '₹8,00,000 - ₹16,00,000',
+        experience: 'Entry to Mid',
+        growth: '28% annually'
+      },
+      'professional': {
+        career: 'AI Product Manager',
+        description: 'Lead AI product strategy and development teams',
+        salary: '₹12,00,000 - ₹25,00,000',
+        experience: 'Mid to Senior',
+        growth: '35% annually'
+      }
+    };
+
+    // Load career recommendation
+    function loadCareerRecommendation(user) {
+      const recommendation = careerRecommendations[user.category] || careerRecommendations['school'];
+      
+      document.getElementById('recommendedCareer').textContent = recommendation.career;
+      document.getElementById('careerSummary').textContent = recommendation.description;
+      document.getElementById('salaryRange').textContent = recommendation.salary;
+      document.getElementById('experienceLevel').textContent = recommendation.experience;
+      document.getElementById('growthRate').textContent = recommendation.growth;
+
+      return recommendation.career;
+    }
+
+    // Load learning resources
+    async function loadLearningResources(career) {
+      try {
+        const response = await fetch(`http://localhost:5000/resources/${career}`);
+        const data = await response.json();
+
+        if (data.success) {
+          displayResources(data.resources);
+        } else {
+          showError('Failed to load learning resources');
+        }
+      } catch (error) {
+        console.error('Error loading resources:', error);
+        showError('Failed to load learning resources');
+      }
+    }
+
+    // Display resources in grid
+    function displayResources(resources) {
+      const grid = document.getElementById('resourcesGrid');
+      
+      if (resources.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><i class="fas fa-graduation-cap"></i><p>No resources available for this career</p></div>';
+        return;
+      }
+
+      grid.innerHTML = resources.map(resource => `
+        <div class="resource-card" data-resource-id="${resource.id}">
+          <div class="resource-header">
+            <div class="platform-badge platform-${resource.platform.toLowerCase()}">
+              ${resource.platform}
+            </div>
+            <button class="bookmark-btn" onclick="toggleBookmark('${resource.id}')" title="Save to bookmarks">
+              <i class="fas fa-bookmark"></i>
+            </button>
+          </div>
+          <div class="resource-content">
+            <h4>${resource.title}</h4>
+            <p>${resource.description}</p>
+          </div>
+          <div class="resource-actions">
+            <a href="${resource.link}" target="_blank" class="btn-view">
+              <i class="fas fa-external-link-alt"></i>
+              View Course
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Load user's bookmarks
+    async function loadBookmarks(userId) {
+      try {
+        const response = await fetch(`http://localhost:5000/bookmarks/${userId}`);
+        const data = await response.json();
+
+        if (data.success) {
+          displayBookmarks(data.bookmarks);
+        }
+      } catch (error) {
+        console.error('Error loading bookmarks:', error);
+      }
+    }
+
+    // Display bookmarks
+    function displayBookmarks(bookmarks) {
+      const grid = document.getElementById('bookmarksGrid');
+      const emptyState = document.getElementById('emptyBookmarks');
+
+      if (bookmarks.length === 0) {
+        grid.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      grid.innerHTML = bookmarks.map(resource => `
+        <div class="bookmark-card" data-resource-id="${resource.id}">
+          <div class="bookmark-header">
+            <div class="platform-badge platform-${resource.platform.toLowerCase()}">
+              ${resource.platform}
+            </div>
+            <button class="remove-bookmark-btn" onclick="removeBookmark('${resource.id}')" title="Remove from bookmarks">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="bookmark-content">
+            <h4>${resource.title}</h4>
+            <p>${resource.description}</p>
+          </div>
+          <div class="bookmark-actions">
+            <a href="${resource.link}" target="_blank" class="btn-view">
+              <i class="fas fa-external-link-alt"></i>
+              View Course
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Toggle bookmark
+    async function toggleBookmark(resourceId) {
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+      if (!user) return;
+
+      try {
+        const response = await fetch('http://localhost:5000/bookmarks', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            userId: user.id,
+            resourceId: resourceId
+          })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showNotification('Resource saved to bookmarks!', 'success');
+          loadBookmarks(user.id);
+        } else {
+          showNotification(data.message, 'error');
+        }
+      } catch (error) {
+        console.error('Error bookmarking resource:', error);
+        showNotification('Failed to save resource', 'error');
+      }
+    }
+
+    // Remove bookmark
+    async function removeBookmark(resourceId) {
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+      if (!user) return;
+
+      try {
+        const response = await fetch(`http://localhost:5000/bookmarks/${user.id}/${resourceId}`, {
+          method: 'DELETE'
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showNotification('Resource removed from bookmarks', 'success');
+          loadBookmarks(user.id);
+        } else {
+          showNotification(data.message, 'error');
+        }
+      } catch (error) {
+        console.error('Error removing bookmark:', error);
+        showNotification('Failed to remove resource', 'error');
+      }
+    }
+
+    // Show notification
+    function showNotification(message, type) {
+      const notification = document.createElement('div');
+      notification.className = `notification notification-${type}`;
+      notification.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+        <span>${message}</span>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+    }
+
+    // Show error message
+    function showError(message) {
+      const grid = document.getElementById('resourcesGrid');
+      grid.innerHTML = `
+        <div class="error-state">
+          <i class="fas fa-exclamation-triangle"></i>
+          <p>${message}</p>
+        </div>
+      `;
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'index.html';
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', async function() {
+      const user = checkUserLogin();
+      if (!user) return;
+
+      // Load career recommendation
+      const recommendedCareer = loadCareerRecommendation(user);
+      
+      // Load learning resources
+      await loadLearningResources(recommendedCareer);
+      
+      // Load user's bookmarks
+      await loadBookmarks(user.id);
+    });
+  </script>
+</body>
+</html>
+
+

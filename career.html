@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Options - AI Career Navigator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .career-page {
+      padding: 100px 20px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .career-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .career-header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+    
+    .career-header p {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .career-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    
+    .career-option-card {
+      background: #235347;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border: 1px solid #235347;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .career-option-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+    
+    .career-option-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #0B2B26;
+    }
+    
+    .career-icon {
+      width: 60px;
+      height: 60px;
+      background: #051F20;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    
+    .career-icon i {
+      font-size: 24px;
+      color: white;
+    }
+    
+    .career-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+    
+    .career-description {
+      color: #e0e0e0;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .career-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .career-tag {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .career-salary {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #4CAF50;
+      margin-bottom: 15px;
+    }
+    
+    .career-btn {
+      background: #051F20;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    
+    .career-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(5, 31, 32, 0.4);
+    }
+    
+    .back-to-home {
+      text-align: center;
+      margin-top: 40px;
+    }
+    
+    .back-to-home a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .back-to-home a:hover {
+      color: #764ba2;
+    }
+    
+    @media (max-width: 768px) {
+      .career-page {
+        padding: 80px 15px 40px;
+      }
+      
+      .career-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .career-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .career-option-card {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">AI Career Navigator</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="career.html" class="active">Careers</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="cybersecurity-roadmap.html">Cybersecurity</a></li>
+        <li><a href="devops-detailed-roadmap.html">DevOps</a></li>
+        <li><a href="digital-marketing-roadmap.html">Digital Marketing</a></li>
+        <li><a href="sustainability-roadmap.html">Sustainability</a></li>
+        <li><a href="ux-roadmap.html">UX/UI</a></li>
+        <li><a href="ecommerce-roadmap.html">E-commerce</a></li>
+        <li><a href="edtech-roadmap.html">EdTech</a></li>
+        <li><a href="niche-roadmap.html">Niche</a></li>
+        <li><a href="math-roadmap.html">Math/Analytics</a></li>
+        <li><a href="management-roadmap.html">Management</a></li>
+        <li><a href="assessment.html" class="btn-primary">Start</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Career Options Page -->
+  <section class="career-page">
+    <div class="career-header">
+      <h1>Explore Career Options</h1>
+      <p>Discover diverse career paths in technology, business, and specialized fields. Choose the path that aligns with your interests and goals.</p>
+    </div>
+
+    <div class="career-grid">
+      <!-- AI & Machine Learning Specialist / Data Scientist -->
+      <div class="career-option-card">
+        <div class="career-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <h3 class="career-title">AI & Machine Learning Specialist / Data Scientist</h3>
+        <p class="career-description">Develop and implement AI solutions, analyze complex datasets, and build machine learning models to solve real-world problems.</p>
+        <div class="career-tags">
+          <span class="career-tag">Python</span>
+          <span class="career-tag">TensorFlow</span>
+          <span class="career-tag">Statistics</span>
+          <span class="career-tag">Big Data</span>
+        </div>
+        <div class="career-salary">Salary: ₹7.9L - ₹13.7L</div>
+        <button class="career-btn" onclick="window.location.href='roadmap.html'">Explore Path</button>
+      </div>
+
+      <!-- Cybersecurity Analyst / Ethical Hacker -->
+      <div class="career-option-card">
+        <div class="career-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3 class="career-title">Cybersecurity Analyst / Ethical Hacker</h3>
+        <p class="career-description">Protect organizations from cyber threats, conduct security assessments, and develop robust security frameworks.</p>
+        <div class="career-tags">
+          <span class="career-tag">Security</span>
+          <span class="career-tag">Penetration Testing</span>
+          <span class="career-tag">Network Security</span>
+          <span class="career-tag">Risk Assessment</span>
+        </div>
+        <div class="career-salary">Salary: ₹7.1L - ₹12.5L</div>
+        <button class="career-btn" onclick="window.location.href='cybersecurity-roadmap.html'">Explore Path</button>
+      </div>
+
+      <!-- Cloud Computing / DevOps Engineer -->
+      <div class="career-option-card">
+        <div class="career-icon">
+          <i class="fas fa-cloud"></i>
+        </div>
+        <h3 class="career-title">Cloud Computing / DevOps Engineer</h3>
+        <p class="career-description">Design and manage cloud infrastructure, automate deployment processes, and ensure scalable system operations.</p>
+        <div class="career-tags">
+          <span class="career-tag">AWS</span>
+          <span class="career-tag">Docker</span>
+          <span class="career-tag">Kubernetes</span>
+          <span class="career-tag">CI/CD</span>
+        </div>
+        <div class="career-salary">Salary: ₹8.3L - ₹14.9L</div>
+        <button class="career-btn" onclick="window.location.href='devops-detailed-roadmap.html'">Explore Path</button>
+      </div>
+
+      <!-- Digital Marketing / Growth Marketing / Content Specialists -->
+      <div class="career-option-card">
+        <div class="career-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3 class="career-title">Digital Marketing / Growth Marketing / Content Specialists</h3>
+        <p class="career-description">Drive business growth through digital channels, create compelling content, and optimize marketing campaigns for maximum impact.</p>
+        <div class="career-tags">
+          <span class="career-tag">SEO</span>
+          <span class="career-tag">Social Media</span>
+          <span class="career-tag">Analytics</span>
+          <span class="career-tag">Content Strategy</span>
+        </div>
+        <div class="career-salary">Salary: ₹5.0L - ₹10.0L</div>
+        <button class="career-btn" onclick="window.location.href='digital-marketing-roadmap.html'">Explore Path</button>
+      </div>
+
+      <!-- Sustainability, ESG & Renewable Energy Experts -->
+      <div class="career-option-card">
+        <div class="career-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <h3 class="career-title">Sustainability, ESG & Renewable Energy Experts</h3>
+        <p class="career-description">Lead environmental initiatives, develop sustainable business practices, and drive renewable energy solutions.</p>
+        <div class="career-tags">
+          <span class="career-tag">ESG</span>
+          <span class="career-tag">Renewable Energy</span>
+          <span class="career-tag">Carbon Footprint</span>
+          <span class="career-tag">Sustainability</span>
+        </div>
+        <div class="career-salary">Salary: ₹5.8L - ₹10.8L</div>
+        <button class="career-btn" onclick="window.location.href='sustainability-roadmap.html'">Explore Path</button>
+      </div>
+
+      <!-- UX / UI Designers & Product Designers -->
+      <div class="career-option-card">
+        <div class="career-icon">
+          <i class="fas fa-palette"></i>
+        </div>
+        <h3 class="career-title">UX / UI Designers & Product Designers</h3>
+        <p class="career-description">Create intuitive user experiences, design beautiful interfaces, and develop products that users love.</p>
+        <div class="career-tags">
+          <span class="career-tag">Figma</span>
+          <span class="career-tag">User Research</span>
+          <span class="career-tag">Prototyping</span>
+          <span class="career-tag">Design Systems</span>
+        </div>
+        <div class="career-salary">Salary: ₹6.2L - ₹11.6L</div>
+        <button class="career-btn" onclick="window.location.href='ux-roadmap.html'">Explore Path</button>
+      </div>
+
+      <!-- Roles in E-commerce & Supply Chain / Logistics -->
+      <div class="career-option-card">
+        <div class="career-icon">
+          <i class="fas fa-shipping-fast"></i>
+        </div>
+        <h3 class="career-title">Roles in E-commerce & Supply Chain / Logistics</h3>
+        <p class="career-description">Optimize supply chain operations, manage e-commerce platforms, and ensure efficient logistics and distribution.</p>
+        <div class="career-tags">
+          <span class="career-tag">Supply Chain</span>
+          <span class="career-tag">E-commerce</span>
+          <span class="career-tag">Logistics</span>
+          <span class="career-tag">Inventory Management</span>
+        </div>
+        <div class="career-salary">Salary: ₹5.4L - ₹10.4L</div>
+        <button class="career-btn" onclick="window.location.href='ecommerce-roadmap.html'">Explore Path</button>
+      </div>
+
+      <!-- EdTech / Online Learning / Instructional Design -->
+      <div class="career-option-card">
+        <div class="career-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h3 class="career-title">EdTech / Online Learning / Instructional Design</h3>
+        <p class="career-description">Design engaging learning experiences, develop educational technology solutions, and create effective online learning programs.</p>
+        <div class="career-tags">
+          <span class="career-tag">Learning Design</span>
+          <span class="career-tag">EdTech</span>
+          <span class="career-tag">E-learning</span>
+          <span class="career-tag">Curriculum Development</span>
+        </div>
+        <div class="career-salary">Salary: ₹4.6L - ₹9.1L</div>
+        <button class="career-btn" onclick="window.location.href='edtech-roadmap.html'">Explore Path</button>
+      </div>
+
+      <!-- Niche / Specialized Roles -->
+      <div class="career-option-card">
+        <div class="career-icon">
+          <i class="fas fa-cogs"></i>
+        </div>
+        <h3 class="career-title">Niche / Specialized Roles</h3>
+        <p class="career-description">Specialized careers in robotics, BIM technicians, aircraft maintenance engineers, and other technical fields.</p>
+        <div class="career-tags">
+          <span class="career-tag">Robotics</span>
+          <span class="career-tag">BIM</span>
+          <span class="career-tag">Aircraft Maintenance</span>
+          <span class="career-tag">Specialized Tech</span>
+        </div>
+        <div class="career-salary">Salary: ₹5.8L - ₹12.5L</div>
+        <button class="career-btn" onclick="window.location.href='niche-roadmap.html'">Explore Path</button>
+      </div>
+
+      <!-- Mathematics / Data Analytics Specialists -->
+      <div class="career-option-card">
+        <div class="career-icon">
+          <i class="fas fa-calculator"></i>
+        </div>
+        <h3 class="career-title">Mathematics / Data Analytics Specialists</h3>
+        <p class="career-description">Apply mathematical models and statistical analysis to solve complex business problems and drive data-driven decisions.</p>
+        <div class="career-tags">
+          <span class="career-tag">Statistics</span>
+          <span class="career-tag">R/Python</span>
+          <span class="career-tag">SQL</span>
+          <span class="career-tag">Data Visualization</span>
+        </div>
+        <div class="career-salary">Salary: ₹6.6L - ₹11.6L</div>
+        <button class="career-btn" onclick="window.location.href='math-roadmap.html'">Explore Path</button>
+      </div>
+
+      <!-- Performance / Operations / Project / Contract Management Roles -->
+      <div class="career-option-card">
+        <div class="career-icon">
+          <i class="fas fa-tasks"></i>
+        </div>
+        <h3 class="career-title">Performance / Operations / Project / Contract Management Roles</h3>
+        <p class="career-description">Lead projects, optimize operations, manage contracts, and ensure organizational performance and efficiency.</p>
+        <div class="career-tags">
+          <span class="career-tag">Project Management</span>
+          <span class="career-tag">Operations</span>
+          <span class="career-tag">Contract Management</span>
+          <span class="career-tag">Performance Optimization</span>
+        </div>
+        <div class="career-salary">Salary: ₹6.2L - ₹11.2L</div>
+        <button class="career-btn" onclick="window.location.href='management-roadmap.html'">Explore Path</button>
+      </div>
+    </div>
+
+    <div class="back-to-home">
+      <a href="index.html">
+        <i class="fas fa-arrow-left"></i>
+        Back to Home
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>AI Career Navigator</h4>
+        <p>Your trusted partner in AI career development</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="career.html">Careers</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="cybersecurity-roadmap.html">Cybersecurity</a></li>
+          <li><a href="devops-detailed-roadmap.html">DevOps</a></li>
+          <li><a href="digital-marketing-roadmap.html">Digital Marketing</a></li>
+          <li><a href="sustainability-roadmap.html">Sustainability</a></li>
+          <li><a href="ux-roadmap.html">UX/UI</a></li>
+          <li><a href="ecommerce-roadmap.html">E-commerce</a></li>
+          <li><a href="edtech-roadmap.html">EdTech</a></li>
+          <li><a href="niche-roadmap.html">Niche</a></li>
+          <li><a href="math-roadmap.html">Math/Analytics</a></li>
+          <li><a href="management-roadmap.html">Management</a></li>
+          <li><a href="assessment.html">Assessment</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>hello@aicareernavigator.com</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 AI Career Navigator. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Add click handlers for career cards
+    document.querySelectorAll('.career-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const card = this.closest('.career-option-card');
+        const title = card.querySelector('.career-title').textContent;
+        alert(`You selected: ${title}\n\nThis would typically redirect to a detailed career path page with specific steps, requirements, and learning resources.`);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - AI Career Navigator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo"><a href="index.html" style="color: white; text-decoration: none;">AI Career Navigator</a></h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#careers">Careers</a></li>
+        <li><a href="#" class="btn-primary">Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sign Up Section -->
+  <section class="signup-section">
+    <div class="signup-container">
+      <div class="signup-card">
+        <div class="signup-header">
+          <h2>Create Your Account</h2>
+          <p>Join thousands of professionals advancing their AI careers</p>
+        </div>
+
+        <form id="signupForm" class="signup-form">
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" required>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required>
+          </div>
+
+          <!-- Category Selection -->
+          <div class="form-group">
+            <label>Category</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="category" value="school" required>
+                <span class="radio-custom"></span>
+                School
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="category" value="college" required>
+                <span class="radio-custom"></span>
+                College
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="category" value="professional" required>
+                <span class="radio-custom"></span>
+                Professional
+              </label>
+            </div>
+          </div>
+
+          <!-- Institution/Company Name -->
+          <div class="form-group">
+            <label for="institutionName" id="institutionLabel">Institution/Company Name</label>
+            <input type="text" id="institutionName" name="institutionName" required>
+          </div>
+
+          <!-- Passing Year (School only) -->
+          <div class="form-group" id="passingYearGroup" style="display: none;">
+            <label for="passingYear">Passing Year</label>
+            <select id="passingYear" name="passingYear">
+              <option value="">Select passing year</option>
+            </select>
+          </div>
+
+          <!-- Graduation Year (College only) -->
+          <div class="form-group" id="graduationYearGroup" style="display: none;">
+            <label for="graduationYear">Graduation Year</label>
+            <select id="graduationYear" name="graduationYear">
+              <option value="">Select graduation year</option>
+            </select>
+          </div>
+
+          <!-- Experience Level (Professional only) -->
+          <div class="form-group" id="experienceGroup" style="display: none;">
+            <label for="experienceLevel">Experience Level</label>
+            <select id="experienceLevel" name="experienceLevel">
+              <option value="">Select experience level</option>
+              <option value="fresher">Fresher</option>
+              <option value="1-3">1-3 years</option>
+              <option value="3-5">3-5 years</option>
+              <option value="5+">5+ years</option>
+            </select>
+          </div>
+
+          <!-- Additional Checkbox -->
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="newsletter" name="newsletter">
+              <span class="checkbox-custom"></span>
+              I would like to receive updates and career guidance via email
+            </label>
+          </div>
+
+          <!-- Terms & Conditions -->
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="terms" name="terms" required>
+              <span class="checkbox-custom"></span>
+              I agree to the <a href="#" class="terms-link">Terms & Conditions</a> and <a href="#" class="terms-link">Privacy Policy</a>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit">Sign Up</button>
+        </form>
+
+        <!-- Login Link -->
+        <div class="login-link">
+          <p>Already have an account? <a href="#" onclick="showLoginModal()">Log In</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Modal (for reference) -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeLoginModal()">&times;</span>
+      <div class="login-form">
+        <h2>Welcome Back</h2>
+        <p>Sign in to continue your AI career journey</p>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password" required>
+          </div>
+          <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+        <p class="signup-link">Don't have an account? <a href="signup.html">Sign Up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generate graduation years (current year + 10 years)
+    function generateGraduationYears() {
+      const currentYear = new Date().getFullYear();
+      const graduationSelect = document.getElementById('graduationYear');
+      
+      for (let year = currentYear; year <= currentYear + 10; year++) {
+        const option = document.createElement('option');
+        option.value = year;
+        option.textContent = year;
+        graduationSelect.appendChild(option);
+      }
+    }
+
+    // Generate passing years (current year - 10 years to current year + 5 years)
+    function generatePassingYears() {
+      const currentYear = new Date().getFullYear();
+      const passingSelect = document.getElementById('passingYear');
+      
+      for (let year = currentYear - 10; year <= currentYear + 5; year++) {
+        const option = document.createElement('option');
+        option.value = year;
+        option.textContent = year;
+        passingSelect.appendChild(option);
+      }
+    }
+
+    // Handle category change
+    function handleCategoryChange() {
+      const category = document.querySelector('input[name="category"]:checked');
+      const institutionLabel = document.getElementById('institutionLabel');
+      const passingYearGroup = document.getElementById('passingYearGroup');
+      const graduationYearGroup = document.getElementById('graduationYearGroup');
+      const experienceGroup = document.getElementById('experienceGroup');
+      const institutionName = document.getElementById('institutionName');
+      const passingYear = document.getElementById('passingYear');
+      const graduationYear = document.getElementById('graduationYear');
+      const experienceLevel = document.getElementById('experienceLevel');
+
+      if (category) {
+        if (category.value === 'school') {
+          institutionLabel.textContent = 'School Name';
+          passingYearGroup.style.display = 'block';
+          graduationYearGroup.style.display = 'none';
+          experienceGroup.style.display = 'none';
+          passingYear.required = true;
+          graduationYear.required = false;
+          experienceLevel.required = false;
+        } else if (category.value === 'college') {
+          institutionLabel.textContent = 'College Name';
+          passingYearGroup.style.display = 'none';
+          graduationYearGroup.style.display = 'block';
+          experienceGroup.style.display = 'none';
+          passingYear.required = false;
+          graduationYear.required = true;
+          experienceLevel.required = false;
+        } else if (category.value === 'professional') {
+          institutionLabel.textContent = 'Company Name';
+          passingYearGroup.style.display = 'none';
+          graduationYearGroup.style.display = 'none';
+          experienceGroup.style.display = 'block';
+          passingYear.required = false;
+          graduationYear.required = false;
+          experienceLevel.required = true;
+        }
+      }
+    }
+
+    // Form validation
+    function validateForm() {
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const terms = document.getElementById('terms').checked;
+
+      if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        return false;
+      }
+
+      if (!terms) {
+        alert('Please accept the Terms & Conditions to continue.');
+        return false;
+      }
+
+      return true;
+    }
+
+    // Form submission
+    async function handleSubmit(event) {
+      event.preventDefault();
+      
+      if (!validateForm()) {
+        return;
+      }
+
+      // Show loading state
+      const submitButton = document.querySelector('.btn-submit');
+      const originalText = submitButton.textContent;
+      submitButton.textContent = 'Creating Account...';
+      submitButton.disabled = true;
+
+      try {
+        // Collect form data
+        const formData = new FormData(event.target);
+        const userData = {
+          name: formData.get('fullName'),
+          email: formData.get('email'),
+          password: formData.get('password'),
+          category: formData.get('category'),
+          institutionName: formData.get('institutionName'),
+          passingYear: formData.get('passingYear') || null,
+          graduationYear: formData.get('graduationYear') || null,
+          experienceLevel: formData.get('experienceLevel') || null,
+          newsletter: formData.get('newsletter') === 'on'
+        };
+
+        // Send to backend
+        const response = await fetch('http://localhost:5000/signup', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(userData)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Save user to localStorage
+          localStorage.setItem('currentUser', JSON.stringify(result.user));
+          
+          // Show success message
+          alert('Sign Up successful! Welcome to AI Career Navigator.');
+          
+          // Redirect to profile page
+          window.location.href = 'profile.html';
+        } else {
+          alert(`Signup failed: ${result.message}`);
+        }
+      } catch (error) {
+        console.error('Signup error:', error);
+        alert('Signup failed. Please check your connection and try again.');
+      } finally {
+        // Reset button state
+        submitButton.textContent = originalText;
+        submitButton.disabled = false;
+      }
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      generateGraduationYears();
+      generatePassingYears();
+      
+      // Add event listeners
+      document.querySelectorAll('input[name="category"]').forEach(radio => {
+        radio.addEventListener('change', handleCategoryChange);
+      });
+      
+      document.getElementById('signupForm').addEventListener('submit', handleSubmit);
+    });
+
+    // Modal functions (for login link)
+    function showLoginModal() {
+      document.getElementById('loginModal').style.display = 'block';
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('loginModal');
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Marketing/Growth Marketing/Content Specialist - Detailed Roadmap</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .roadmap-page {
+      padding: 100px 20px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #f8f9fa;
+      min-height: 100vh;
+    }
+    
+    .roadmap-header {
+      text-align: center;
+      margin-bottom: 60px;
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    
+    .roadmap-header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+    
+    .roadmap-header p {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .section {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 40px;
+    }
+    
+    .section h2 {
+      color: #235347;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      border-bottom: 3px solid #051F20;
+      padding-bottom: 10px;
+    }
+    
+    .section h3 {
+      color: #0B2B26;
+      font-size: 1.5rem;
+      margin: 30px 0 20px;
+    }
+    
+    .section h4 {
+      color: #235347;
+      font-size: 1.2rem;
+      margin: 25px 0 15px;
+    }
+    
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .phase-card {
+      background: #235347;
+      color: white;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .phase-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #0B2B26;
+    }
+    
+    .phase-number {
+      background: #051F20;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-weight: 600;
+    }
+    
+    .phase-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    .phase-duration {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .skill-category {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 4px solid #051F20;
+    }
+    
+    .skill-category h4 {
+      color: #235347;
+      margin-bottom: 15px;
+    }
+    
+    .skill-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .skill-list li {
+      padding: 5px 0;
+      color: #666;
+    }
+    
+    .skill-list li::before {
+      content: '📈';
+      margin-right: 8px;
+    }
+    
+    .milestone {
+      background: #e8f5e8;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px 0;
+      border-left: 4px solid #4CAF50;
+    }
+    
+    .milestone h4 {
+      color: #235347;
+      margin-bottom: 10px;
+    }
+    
+    .project-idea {
+      background: #f0f8ff;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px 0;
+      border-left: 4px solid #051F20;
+    }
+    
+    .project-idea h4 {
+      color: #235347;
+      margin-bottom: 10px;
+    }
+    
+    .study-plan {
+      background: #fff3cd;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px 0;
+      border-left: 4px solid #ffc107;
+    }
+    
+    .study-plan h4 {
+      color: #856404;
+      margin-bottom: 10px;
+    }
+    
+    .career-ladder {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .ladder-level {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      border-top: 4px solid #051F20;
+    }
+    
+    .ladder-level h4 {
+      color: #235347;
+      margin-bottom: 15px;
+    }
+    
+    .ladder-level ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .ladder-level li {
+      padding: 5px 0;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .checklist {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px 0;
+    }
+    
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+    
+    .checklist-item input[type="checkbox"] {
+      margin-right: 12px;
+      transform: scale(1.2);
+    }
+    
+    .warning-box {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    
+    .warning-box h4 {
+      color: #856404;
+      margin-bottom: 10px;
+    }
+    
+    .back-to-careers {
+      text-align: center;
+      margin-top: 40px;
+    }
+    
+    .back-to-careers a {
+      background: #051F20;
+      color: white;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .back-to-careers a:hover {
+      background: #0B2B26;
+      transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+      .roadmap-page {
+        padding: 80px 15px 40px;
+      }
+      
+      .roadmap-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .phases-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .career-ladder {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">AI Career Navigator</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="career.html">Careers</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="digital-marketing-roadmap.html" class="active">Digital Marketing</a></li>
+        <li><a href="assessment.html" class="btn-primary">Start</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Digital Marketing Roadmap Page -->
+  <section class="roadmap-page">
+    <div class="roadmap-header">
+      <h1>📈 Digital Marketing / Growth Marketing / Content Specialist</h1>
+      <p>Your comprehensive step-by-step guide to becoming a Digital Marketing & Growth Marketing Expert. From foundations to leadership - a complete mentor-guided action plan.</p>
+    </div>
+
+    <!-- Learning Phases Overview -->
+    <div class="section">
+      <h2>🎯 Learning Phases Overview</h2>
+      <div class="phases-grid">
+        <div class="phase-card">
+          <div class="phase-number">1</div>
+          <div class="phase-title">Beginner Foundation</div>
+          <div class="phase-duration">3-4 months</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-number">2</div>
+          <div class="phase-title">Intermediate Skills</div>
+          <div class="phase-duration">4-6 months</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-number">3</div>
+          <div class="phase-title">Advanced Expertise</div>
+          <div class="phase-duration">4-6 months</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-number">4</div>
+          <div class="phase-title">Leadership & Strategy</div>
+          <div class="phase-duration">Ongoing</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 1: Beginner Foundation -->
+    <div class="section">
+      <h2>🎯 Phase 1: Beginner Foundation (3-4 months)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Build strong foundations in digital marketing fundamentals, content creation, and basic analytics.</p>
+      
+      <h3>📖 Core Skills & Tools</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Digital Marketing Fundamentals</h4>
+          <ul class="skill-list">
+            <li>Marketing principles & strategy</li>
+            <li>Customer journey mapping</li>
+            <li>Brand positioning</li>
+            <li>Market research</li>
+            <li>Competitive analysis</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Content Creation</h4>
+          <ul class="skill-list">
+            <li>Copywriting fundamentals</li>
+            <li>Content strategy</li>
+            <li>Blog writing</li>
+            <li>Social media content</li>
+            <li>Email marketing</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Social Media Marketing</h4>
+          <ul class="skill-list">
+            <li>Platform-specific strategies</li>
+            <li>Content calendar planning</li>
+            <li>Community management</li>
+            <li>Social media advertising</li>
+            <li>Influencer marketing basics</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Analytics & Measurement</h4>
+          <ul class="skill-list">
+            <li>Google Analytics</li>
+            <li>Social media analytics</li>
+            <li>KPI identification</li>
+            <li>Basic reporting</li>
+            <li>Data interpretation</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 Key Milestones</h3>
+      <div class="milestone">
+        <h4>Month 1-2: Marketing Fundamentals</h4>
+        <p>Complete digital marketing course, understand customer journey, learn basic analytics</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 3-4: Content & Social Media</h4>
+        <p>Create content calendar, manage social media accounts, run first ad campaigns</p>
+      </div>
+
+      <h3>💡 Hands-on Projects</h3>
+      <div class="project-idea">
+        <h4>Project 1: Personal Brand</h4>
+        <p>Build your personal brand across social media platforms with consistent content and engagement</p>
+      </div>
+      <div class="project-idea">
+        <h4>Project 2: Content Marketing Campaign</h4>
+        <p>Create and execute a 30-day content marketing campaign for a small business or nonprofit</p>
+      </div>
+      <div class="project-idea">
+        <h4>Project 3: Social Media Strategy</h4>
+        <p>Develop and implement a social media strategy for a local business or personal project</p>
+      </div>
+
+      <h3>📅 Weekly Study Plan (10-15 hours)</h3>
+      <div class="study-plan">
+        <h4>Monday-Wednesday (5 hours)</h4>
+        <p>Digital marketing fundamentals, content creation, copywriting</p>
+        <h4>Thursday-Friday (3 hours)</h4>
+        <p>Social media marketing, analytics, platform-specific strategies</p>
+        <h4>Weekend (2-3 hours)</h4>
+        <p>Content creation, social media management, portfolio building</p>
+      </div>
+
+      <h3>📜 Certifications to Pursue</h3>
+      <div class="milestone">
+        <h4>Google Digital Marketing Certificate</h4>
+        <p>Comprehensive foundation in digital marketing covering all major channels and strategies</p>
+      </div>
+    </div>
+
+    <!-- Phase 2: Intermediate Skills -->
+    <div class="section">
+      <h2>📊 Phase 2: Intermediate Skills (4-6 months)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Master paid advertising, SEO, email marketing, and advanced content strategies.</p>
+      
+      <h3>📖 Core Skills & Tools</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Paid Advertising</h4>
+          <ul class="skill-list">
+            <li>Google Ads (Search, Display, Video)</li>
+            <li>Facebook & Instagram Ads</li>
+            <li>LinkedIn Advertising</li>
+            <li>Campaign optimization</li>
+            <li>Budget management</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>SEO & Content Marketing</h4>
+          <ul class="skill-list">
+            <li>Keyword research</li>
+            <li>On-page SEO</li>
+            <li>Technical SEO</li>
+            <li>Content optimization</li>
+            <li>Link building strategies</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Email Marketing</h4>
+          <ul class="skill-list">
+            <li>Email automation</li>
+            <li>Segmentation strategies</li>
+            <li>A/B testing</li>
+            <li>Email design</li>
+            <li>Deliverability optimization</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Analytics & Data</h4>
+          <ul class="skill-list">
+            <li>Google Analytics 4</li>
+            <li>Google Tag Manager</li>
+            <li>Conversion tracking</li>
+            <li>Attribution modeling</li>
+            <li>Data visualization</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 Key Milestones</h3>
+      <div class="milestone">
+        <h4>Month 5-6: Paid Advertising</h4>
+        <p>Master Google Ads and Facebook Ads, run successful campaigns with positive ROAS</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 7-8: SEO & Content</h4>
+        <p>Implement SEO strategies, create optimized content, improve organic rankings</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 9-10: Email & Analytics</h4>
+        <p>Build email automation sequences, master analytics and reporting</p>
+      </div>
+
+      <h3>💡 Hands-on Projects</h3>
+      <div class="project-idea">
+        <h4>Project 4: Paid Advertising Campaign</h4>
+        <p>Create and optimize a multi-channel paid advertising campaign with budget management</p>
+      </div>
+      <div class="project-idea">
+        <h4>Project 5: SEO Content Strategy</h4>
+        <p>Develop and execute an SEO content strategy that improves organic search rankings</p>
+      </div>
+      <div class="project-idea">
+        <h4>Project 6: Email Marketing Automation</h4>
+        <p>Build a complete email marketing automation sequence with segmentation and personalization</p>
+      </div>
+
+      <h3>📅 Weekly Study Plan (10-15 hours)</h3>
+      <div class="study-plan">
+        <h4>Monday-Wednesday (5 hours)</h4>
+        <p>Paid advertising, campaign optimization, budget management</p>
+        <h4>Thursday-Friday (3 hours)</h4>
+        <p>SEO strategies, content optimization, email marketing</p>
+        <h4>Weekend (2-3 hours)</h4>
+        <p>Campaign management, content creation, analytics analysis</p>
+      </div>
+
+      <h3>📜 Certifications to Pursue</h3>
+      <div class="milestone">
+        <h4>Google Ads Certification</h4>
+        <p>Comprehensive certification covering all Google Ads products and best practices</p>
+      </div>
+      <div class="milestone">
+        <h4>Facebook Blueprint Certification</h4>
+        <p>Facebook and Instagram advertising certification for advanced campaign management</p>
+      </div>
+    </div>
+
+    <!-- Phase 3: Advanced Expertise -->
+    <div class="section">
+      <h2>🚀 Phase 3: Advanced Expertise (4-6 months)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Develop expertise in growth marketing, advanced analytics, marketing automation, and strategic planning.</p>
+      
+      <h3>📖 Core Skills & Tools</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Growth Marketing</h4>
+          <ul class="skill-list">
+            <li>Growth hacking methodologies</li>
+            <li>Viral marketing strategies</li>
+            <li>Product-led growth</li>
+            <li>Retention optimization</li>
+            <li>Referral programs</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Marketing Automation</h4>
+          <ul class="skill-list">
+            <li>HubSpot & Marketo</li>
+            <li>Salesforce Marketing Cloud</li>
+            <li>Lead nurturing sequences</li>
+            <li>Customer lifecycle marketing</li>
+            <li>Marketing attribution</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Advanced Analytics</h4>
+          <ul class="skill-list">
+            <li>Google Analytics 4 advanced</li>
+            <li>Data Studio & Looker</li>
+            <li>Marketing mix modeling</li>
+            <li>Predictive analytics</li>
+            <li>Customer lifetime value</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Strategic Planning</h4>
+          <ul class="skill-list">
+            <li>Marketing strategy development</li>
+            <li>Budget planning & allocation</li>
+            <li>ROI measurement</li>
+            <li>Competitive intelligence</li>
+            <li>Market expansion</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 Key Milestones</h3>
+      <div class="milestone">
+        <h4>Month 11-12: Growth Marketing</h4>
+        <p>Implement growth hacking strategies, optimize customer acquisition and retention</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 13-14: Marketing Automation</h4>
+        <p>Master marketing automation platforms, build sophisticated nurture sequences</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 15-16: Strategic Leadership</h4>
+        <p>Develop comprehensive marketing strategies, lead cross-functional initiatives</p>
+      </div>
+
+      <h3>💡 Hands-on Projects</h3>
+      <div class="project-idea">
+        <h4>Project 7: Growth Marketing Campaign</h4>
+        <p>Design and execute a comprehensive growth marketing campaign with viral elements</p>
+      </div>
+      <div class="project-idea">
+        <h4>Project 8: Marketing Automation Platform</h4>
+        <p>Build a complete marketing automation system with lead scoring and nurturing</p>
+      </div>
+      <div class="project-idea">
+        <h4>Project 9: Marketing Strategy</h4>
+        <p>Develop a comprehensive marketing strategy for a startup or established business</p>
+      </div>
+
+      <h3>📅 Weekly Study Plan (10-15 hours)</h3>
+      <div class="study-plan">
+        <h4>Monday-Wednesday (5 hours)</h4>
+        <p>Growth marketing, automation platforms, advanced analytics</p>
+        <h4>Thursday-Friday (3 hours)</h4>
+        <p>Strategic planning, budget optimization, ROI analysis</p>
+        <h4>Weekend (2-3 hours)</h4>
+        <p>Campaign execution, data analysis, strategy refinement</p>
+      </div>
+
+      <h3>📜 Certifications to Pursue</h3>
+      <div class="milestone">
+        <h4>HubSpot Marketing Certification</h4>
+        <p>Comprehensive certification covering inbound marketing and marketing automation</p>
+      </div>
+      <div class="milestone">
+        <h4>Google Analytics Individual Qualification</h4>
+        <p>Advanced Google Analytics certification for data analysis and reporting</p>
+      </div>
+    </div>
+
+    <!-- Phase 4: Leadership & Strategy -->
+    <div class="section">
+      <h2>🎯 Phase 4: Leadership & Strategy (Ongoing)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Develop leadership skills, strategic thinking, and drive organizational growth through marketing.</p>
+      
+      <h3>📖 Core Skills & Tools</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Strategic Leadership</h4>
+          <ul class="skill-list">
+            <li>Marketing strategy development</li>
+            <li>Team leadership & management</li>
+            <li>Cross-functional collaboration</li>
+            <li>Stakeholder management</li>
+            <li>Executive communication</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Business Acumen</h4>
+          <ul class="skill-list">
+            <li>Financial analysis</li>
+            <li>ROI measurement</li>
+            <li>Budget planning</li>
+            <li>Market analysis</li>
+            <li>Competitive strategy</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Innovation & Technology</h4>
+          <ul class="skill-list">
+            <li>Emerging marketing technologies</li>
+            <li>AI in marketing</li>
+            <li>Marketing technology stack</li>
+            <li>Digital transformation</li>
+            <li>Future trends</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Career Ladder -->
+    <div class="section">
+      <h2>📈 Career Ladder & Job Roles</h2>
+      <div class="career-ladder">
+        <div class="ladder-level">
+          <h4>Entry Level (0-2 years)</h4>
+          <ul>
+            <li>Digital Marketing Coordinator</li>
+            <li>Content Creator</li>
+            <li>Social Media Specialist</li>
+            <li>Marketing Assistant</li>
+          </ul>
+        </div>
+        <div class="ladder-level">
+          <h4>Mid Level (2-5 years)</h4>
+          <ul>
+            <li>Digital Marketing Specialist</li>
+            <li>Content Marketing Manager</li>
+            <li>Growth Marketing Manager</li>
+            <li>Paid Media Specialist</li>
+          </ul>
+        </div>
+        <div class="ladder-level">
+          <h4>Senior Level (5-10 years)</h4>
+          <ul>
+            <li>Senior Marketing Manager</li>
+            <li>Growth Marketing Director</li>
+            <li>Head of Digital Marketing</li>
+            <li>Marketing Operations Manager</li>
+          </ul>
+        </div>
+        <div class="ladder-level">
+          <h4>Executive Level (10+ years)</h4>
+          <ul>
+            <li>VP of Marketing</li>
+            <li>Chief Marketing Officer</li>
+            <li>Head of Growth</li>
+            <li>Marketing Consultant</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common Mistakes to Avoid -->
+    <div class="section">
+      <h2>⚠️ Common Mistakes to Avoid</h2>
+      
+      <div class="warning-box">
+        <h4>🚫 Focusing Only on Tactics</h4>
+        <p>Don't focus only on individual tactics. Develop strategic thinking and understand how all marketing channels work together.</p>
+      </div>
+      
+      <div class="warning-box">
+        <h4>🚫 Ignoring Data & Analytics</h4>
+        <p>Always base decisions on data. Without proper measurement and analysis, you can't optimize or prove ROI.</p>
+      </div>
+      
+      <div class="warning-box">
+        <h4>🚫 Not Understanding the Customer</h4>
+        <p>Spend time understanding your target audience. Marketing without customer insights is ineffective.</p>
+      </div>
+      
+      <div class="warning-box">
+        <h4>🚫 Chasing Every New Trend</h4>
+        <p>Don't jump on every new platform or trend. Focus on channels that align with your audience and business goals.</p>
+      </div>
+      
+      <div class="warning-box">
+        <h4>🚫 Poor Communication Skills</h4>
+        <p>Develop strong communication skills. Marketing is about connecting with people and telling compelling stories.</p>
+      </div>
+    </div>
+
+    <!-- Progress Tracking Metrics -->
+    <div class="section">
+      <h2>📊 Progress Tracking Metrics</h2>
+      
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Campaign Performance</h4>
+          <ul class="skill-list">
+            <li>ROAS (Return on Ad Spend)</li>
+            <li>Conversion rates</li>
+            <li>Cost per acquisition</li>
+            <li>Customer lifetime value</li>
+            <li>Engagement rates</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Content Performance</h4>
+          <ul class="skill-list">
+            <li>Content engagement metrics</li>
+            <li>Organic traffic growth</li>
+            <li>Email open rates</li>
+            <li>Social media reach</li>
+            <li>Brand awareness metrics</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Career Progress</h4>
+          <ul class="skill-list">
+            <li>Certifications earned</li>
+            <li>Campaigns managed</li>
+            <li>Team size led</li>
+            <li>Budget responsibility</li>
+            <li>Industry recognition</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Job Preparation Checklist -->
+    <div class="section">
+      <h2>✅ Final Job-Prep Checklist</h2>
+      
+      <div class="checklist">
+        <h3>📁 Portfolio & Case Studies</h3>
+        <div class="checklist-item">
+          <input type="checkbox" id="marketing-portfolio">
+          <label for="marketing-portfolio">Comprehensive marketing portfolio with case studies</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="campaign-examples">
+          <label for="campaign-examples">Detailed campaign examples with results and learnings</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="content-samples">
+          <label for="content-samples">Content samples across different formats and channels</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="analytics-reports">
+          <label for="analytics-reports">Analytics reports and data analysis examples</label>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <h3>🏆 Certifications & Skills</h3>
+        <div class="checklist-item">
+          <input type="checkbox" id="google-certifications">
+          <label for="google-certifications">Google Ads and Analytics certifications</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="facebook-blueprint">
+          <label for="facebook-blueprint">Facebook Blueprint certification</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="hubspot-cert">
+          <label for="hubspot-cert">HubSpot Marketing certification</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="seo-skills">
+          <label for="seo-skills">SEO and content marketing expertise</label>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <h3>🎯 Interview Preparation</h3>
+        <div class="checklist-item">
+          <input type="checkbox" id="marketing-strategy">
+          <label for="marketing-strategy">Prepare marketing strategy presentations</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="campaign-analysis">
+          <label for="campaign-analysis">Practice campaign analysis and optimization</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="industry-trends">
+          <label for="industry-trends">Stay updated on industry trends and technologies</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="communication-skills">
+          <label for="communication-skills">Develop storytelling and presentation skills</label>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <h3>🌐 Professional Networking</h3>
+        <div class="checklist-item">
+          <input type="checkbox" id="linkedin-marketing">
+          <label for="linkedin-marketing">Professional LinkedIn profile with marketing focus</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="marketing-community">
+          <label for="marketing-community">Join marketing communities and forums</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="conference-networking">
+          <label for="conference-networking">Attend marketing conferences and networking events</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="thought-leadership">
+          <label for="thought-leadership">Create thought leadership content and blog posts</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="back-to-careers">
+      <a href="career.html">
+        <i class="fas fa-arrow-left"></i>
+        Back to Career Options
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>AI Career Navigator</h4>
+        <p>Your trusted partner in AI career development</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="career.html">Careers</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="digital-marketing-roadmap.html">Digital Marketing</a></li>
+          <li><a href="assessment.html">Assessment</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>hello@aicareernavigator.com</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 AI Career Navigator. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Add interactive functionality for checkboxes
+    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        if (this.checked) {
+          this.parentElement.style.textDecoration = 'line-through';
+          this.parentElement.style.opacity = '0.7';
+        } else {
+          this.parentElement.style.textDecoration = 'none';
+          this.parentElement.style.opacity = '1';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

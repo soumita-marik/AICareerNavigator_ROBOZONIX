@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-commerce & Supply Chain Career Roadmap - AI Career Navigator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .roadmap-page {
+      padding: 100px 20px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #f8f9fa;
+      min-height: 100vh;
+    }
+    
+    .roadmap-header {
+      text-align: center;
+      margin-bottom: 60px;
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    
+    .roadmap-header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+    
+    .roadmap-header p {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .roadmap-overview {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 40px;
+    }
+    
+    .roadmap-overview h2 {
+      color: #235347;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .phase-card {
+      background: #235347;
+      color: white;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .phase-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #0B2B26;
+    }
+    
+    .phase-number {
+      background: #051F20;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-weight: 600;
+    }
+    
+    .phase-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    .phase-duration {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    .section {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 40px;
+    }
+    
+    .section h2 {
+      color: #235347;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      border-bottom: 3px solid #051F20;
+      padding-bottom: 10px;
+    }
+    
+    .section h3 {
+      color: #0B2B26;
+      font-size: 1.5rem;
+      margin: 30px 0 20px;
+    }
+    
+    .section h4 {
+      color: #235347;
+      font-size: 1.2rem;
+      margin: 25px 0 15px;
+    }
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .skill-category {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 4px solid #051F20;
+    }
+    
+    .skill-category h4 {
+      color: #235347;
+      margin-bottom: 15px;
+    }
+    
+    .skill-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .skill-list li {
+      padding: 5px 0;
+      color: #666;
+    }
+    
+    .skill-list li::before {
+      content: '📦';
+      margin-right: 8px;
+    }
+    
+    .milestone {
+      background: #e8f5e8;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px 0;
+      border-left: 4px solid #4CAF50;
+    }
+    
+    .milestone h4 {
+      color: #235347;
+      margin-bottom: 10px;
+    }
+    
+    .project-idea {
+      background: #f0f8ff;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px 0;
+      border-left: 4px solid #051F20;
+    }
+    
+    .project-idea h4 {
+      color: #235347;
+      margin-bottom: 10px;
+    }
+    
+    .back-to-careers {
+      text-align: center;
+      margin-top: 40px;
+    }
+    
+    .back-to-careers a {
+      background: #051F20;
+      color: white;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .back-to-careers a:hover {
+      background: #0B2B26;
+      transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+      .roadmap-page {
+        padding: 80px 15px 40px;
+      }
+      
+      .roadmap-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .phases-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">AI Career Navigator</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="career.html">Careers</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="cybersecurity-roadmap.html">Cybersecurity</a></li>
+        <li><a href="devops-roadmap.html">DevOps</a></li>
+        <li><a href="sustainability-roadmap.html">Sustainability</a></li>
+        <li><a href="ux-roadmap.html">UX/UI</a></li>
+        <li><a href="ecommerce-roadmap.html" class="active">E-commerce</a></li>
+        <li><a href="assessment.html" class="btn-primary">Start</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- E-commerce Roadmap Page -->
+  <section class="roadmap-page">
+    <div class="roadmap-header">
+      <h1>📦 E-commerce & Supply Chain Career Roadmap</h1>
+      <p>Your complete step-by-step guide to becoming an E-commerce & Supply Chain/Logistics Expert. From digital commerce to global logistics optimization.</p>
+    </div>
+
+    <!-- Roadmap Overview -->
+    <div class="roadmap-overview">
+      <h2>🎯 Roadmap Overview</h2>
+      <div class="phases-grid">
+        <div class="phase-card">
+          <div class="phase-number">1</div>
+          <div class="phase-title">E-commerce Foundations</div>
+          <div class="phase-duration">3-4 months</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-number">2</div>
+          <div class="phase-title">Supply Chain Management</div>
+          <div class="phase-duration">4-5 months</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-number">3</div>
+          <div class="phase-title">Advanced Logistics</div>
+          <div class="phase-duration">4-5 months</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-number">4</div>
+          <div class="phase-title">Strategic Leadership</div>
+          <div class="phase-duration">Ongoing</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 1: E-commerce Foundations -->
+    <div class="section">
+      <h2>🛒 Phase 1: E-commerce Foundations (Months 1-4)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Build strong foundations in e-commerce platforms, digital marketing, and online business operations.</p>
+      
+      <h3>📖 Skills to Learn</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>E-commerce Platforms</h4>
+          <ul class="skill-list">
+            <li>Shopify & WooCommerce</li>
+            <li>Magento & BigCommerce</li>
+            <li>Amazon Seller Central</li>
+            <li>eBay & marketplace management</li>
+            <li>Custom e-commerce development</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Digital Marketing</h4>
+          <ul class="skill-list">
+            <li>SEO & SEM</li>
+            <li>Social media marketing</li>
+            <li>Email marketing</li>
+            <li>Content marketing</li>
+            <li>Conversion optimization</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Analytics & Data</h4>
+          <ul class="skill-list">
+            <li>Google Analytics</li>
+            <li>E-commerce tracking</li>
+            <li>Customer behavior analysis</li>
+            <li>Sales forecasting</li>
+            <li>Performance metrics</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Business Operations</h4>
+          <ul class="skill-list">
+            <li>Inventory management</li>
+            <li>Order processing</li>
+            <li>Customer service</li>
+            <li>Payment processing</li>
+            <li>Legal compliance</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 Milestones</h3>
+      <div class="milestone">
+        <h4>Month 1-2: Platform Mastery</h4>
+        <p>Master major e-commerce platforms, set up test stores, understand marketplace dynamics</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 3-4: Marketing & Analytics</h4>
+        <p>Implement digital marketing campaigns, set up analytics tracking, optimize conversion rates</p>
+      </div>
+
+      <h3>💡 Project Ideas</h3>
+      <div class="project-idea">
+        <h4>Beginner: Online Store Setup</h4>
+        <p>Create and launch a complete e-commerce store with products, payment processing, and analytics</p>
+      </div>
+      <div class="project-idea">
+        <h4>Intermediate: Marketplace Strategy</h4>
+        <p>Develop and execute multi-channel selling strategy across different marketplaces</p>
+      </div>
+    </div>
+
+    <!-- Phase 2: Supply Chain Management -->
+    <div class="section">
+      <h2>🚚 Phase 2: Supply Chain Management (Months 5-9)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Master supply chain planning, procurement, and logistics coordination.</p>
+      
+      <h3>📖 Skills to Learn</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Supply Chain Planning</h4>
+          <ul class="skill-list">
+            <li>Demand forecasting</li>
+            <li>Inventory optimization</li>
+            <li>Production planning</li>
+            <li>Capacity planning</li>
+            <li>Risk management</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Procurement & Sourcing</h4>
+          <ul class="skill-list">
+            <li>Vendor management</li>
+            <li>Supplier evaluation</li>
+            <li>Contract negotiation</li>
+            <li>Cost optimization</li>
+            <li>Quality assurance</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Logistics Coordination</h4>
+          <ul class="skill-list">
+            <li>Transportation management</li>
+            <li>Warehouse operations</li>
+            <li>Distribution networks</li>
+            <li>Last-mile delivery</li>
+            <li>Reverse logistics</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Technology & Systems</h4>
+          <ul class="skill-list">
+            <li>ERP systems</li>
+            <li>WMS & TMS</li>
+            <li>Supply chain analytics</li>
+            <li>IoT & tracking</li>
+            <li>Blockchain applications</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 Milestones</h3>
+      <div class="milestone">
+        <h4>Month 5-6: Planning & Procurement</h4>
+        <p>Master demand forecasting, implement procurement processes, optimize supplier relationships</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 7-8: Logistics Operations</h4>
+        <p>Design distribution networks, optimize warehouse operations, implement tracking systems</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 9: End-to-End Optimization</h4>
+        <p>Create integrated supply chain strategy, implement performance metrics and KPIs</p>
+      </div>
+
+      <h3>💡 Project Ideas</h3>
+      <div class="project-idea">
+        <h4>Intermediate: Supply Chain Optimization</h4>
+        <p>Analyze and optimize end-to-end supply chain for a product category</p>
+      </div>
+      <div class="project-idea">
+        <h4>Advanced: Global Logistics Network</h4>
+        <p>Design and implement global logistics network with multiple distribution centers</p>
+      </div>
+    </div>
+
+    <!-- Phase 3: Advanced Logistics -->
+    <div class="section">
+      <h2>🌍 Phase 3: Advanced Logistics (Months 10-14)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Develop expertise in advanced logistics technologies, global operations, and supply chain innovation.</p>
+      
+      <h3>📖 Skills to Learn</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Advanced Technologies</h4>
+          <ul class="skill-list">
+            <li>AI & machine learning</li>
+            <li>Robotics & automation</li>
+            <li>Predictive analytics</li>
+            <li>Digital twins</li>
+            <li>Autonomous vehicles</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Global Operations</h4>
+          <ul class="skill-list">
+            <li>International trade</li>
+            <li>Customs & compliance</li>
+            <li>Cross-border logistics</li>
+            <li>Currency management</li>
+            <li>Cultural considerations</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Sustainability & ESG</h4>
+          <ul class="skill-list">
+            <li>Green logistics</li>
+            <li>Carbon footprint reduction</li>
+            <li>Sustainable packaging</li>
+            <li>Circular economy</li>
+            <li>ESG reporting</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Innovation & Strategy</h4>
+          <ul class="skill-list">
+            <li>Supply chain innovation</li>
+            <li>Digital transformation</li>
+            <li>Agile methodologies</li>
+            <li>Change management</li>
+            <li>Strategic planning</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🏆 Milestones</h3>
+      <div class="milestone">
+        <h4>Month 10-11: Technology Integration</h4>
+        <p>Implement AI-driven demand forecasting, deploy automation solutions</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 12-13: Global Expansion</h4>
+        <p>Design global supply chain network, implement international logistics</p>
+      </div>
+      <div class="milestone">
+        <h4>Month 14: Innovation Leadership</h4>
+        <p>Lead digital transformation initiative, implement sustainable logistics practices</p>
+      </div>
+
+      <h3>💡 Project Ideas</h3>
+      <div class="project-idea">
+        <h4>Advanced: Smart Logistics Platform</h4>
+        <p>Develop AI-powered logistics optimization platform with real-time tracking</p>
+      </div>
+      <div class="project-idea">
+        <h4>Production-Ready: Global Supply Chain</h4>
+        <p>Design and implement sustainable global supply chain with ESG focus</p>
+      </div>
+    </div>
+
+    <!-- Phase 4: Strategic Leadership -->
+    <div class="section">
+      <h2>🎯 Phase 4: Strategic Leadership (Ongoing)</h2>
+      
+      <h3>🎯 Goals</h3>
+      <p>Develop strategic thinking, leadership skills, and drive organizational transformation in e-commerce and supply chain.</p>
+      
+      <h3>📖 Skills to Learn</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Strategic Leadership</h4>
+          <ul class="skill-list">
+            <li>Supply chain strategy</li>
+            <li>Digital transformation</li>
+            <li>Change management</li>
+            <li>Stakeholder engagement</li>
+            <li>Executive communication</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Business Acumen</h4>
+          <ul class="skill-list">
+            <li>Financial analysis</li>
+            <li>ROI measurement</li>
+            <li>Cost optimization</li>
+            <li>Market analysis</li>
+            <li>Competitive intelligence</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Innovation & Technology</h4>
+          <ul class="skill-list">
+            <li>Emerging technologies</li>
+            <li>Innovation management</li>
+            <li>Technology assessment</li>
+            <li>Future trends</li>
+            <li>Digital strategy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Career Ladder -->
+    <div class="section">
+      <h2>📈 Career Ladder & Progression</h2>
+      
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Entry Level (0-2 years)</h4>
+          <ul class="skill-list">
+            <li>E-commerce Coordinator</li>
+            <li>Logistics Analyst</li>
+            <li>Supply Chain Assistant</li>
+            <li>Inventory Specialist</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Mid Level (2-5 years)</h4>
+          <ul class="skill-list">
+            <li>E-commerce Manager</li>
+            <li>Supply Chain Analyst</li>
+            <li>Logistics Coordinator</li>
+            <li>Procurement Specialist</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Senior Level (5-10 years)</h4>
+          <ul class="skill-list">
+            <li>Supply Chain Manager</li>
+            <li>E-commerce Director</li>
+            <li>Logistics Manager</li>
+            <li>Operations Manager</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Executive Level (10+ years)</h4>
+          <ul class="skill-list">
+            <li>VP Supply Chain</li>
+            <li>Chief Operations Officer</li>
+            <li>Head of E-commerce</li>
+            <li>Supply Chain Director</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common Mistakes & Progress Tracking -->
+    <div class="section">
+      <h2>⚠️ Common Mistakes to Avoid</h2>
+      
+      <div class="milestone">
+        <h4>🚫 Ignoring Customer Experience</h4>
+        <p>Don't focus only on operational efficiency. Customer experience is crucial for e-commerce success.</p>
+      </div>
+      
+      <div class="milestone">
+        <h4>🚫 Poor Data Management</h4>
+        <p>Ensure data quality and integration across all systems. Poor data leads to poor decisions.</p>
+      </div>
+      
+      <div class="milestone">
+        <h4>🚫 Lack of Technology Integration</h4>
+        <p>Integrate systems and technologies properly. Siloed systems create inefficiencies and errors.</p>
+      </div>
+
+      <h3>📊 Progress Tracking Metrics</h3>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Operational Progress</h4>
+          <ul class="skill-list">
+            <li>Order fulfillment accuracy</li>
+            <li>Inventory turnover rates</li>
+            <li>Supply chain cost reduction</li>
+            <li>Customer satisfaction scores</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Learning Progress</h4>
+          <ul class="skill-list">
+            <li>Certifications earned</li>
+            <li>Systems mastered</li>
+            <li>Industry conferences attended</li>
+            <li>Professional network growth</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Career Progress</h4>
+          <ul class="skill-list">
+            <li>Team size managed</li>
+            <li>Budget responsibility</li>
+            <li>Strategic initiatives led</li>
+            <li>Cost savings achieved</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="back-to-careers">
+      <a href="career.html">
+        <i class="fas fa-arrow-left"></i>
+        Back to Career Options
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>AI Career Navigator</h4>
+        <p>Your trusted partner in AI career development</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="career.html">Careers</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="cybersecurity-roadmap.html">Cybersecurity</a></li>
+          <li><a href="devops-roadmap.html">DevOps</a></li>
+          <li><a href="sustainability-roadmap.html">Sustainability</a></li>
+          <li><a href="ux-roadmap.html">UX/UI</a></li>
+          <li><a href="ecommerce-roadmap.html">E-commerce</a></li>
+          <li><a href="assessment.html">Assessment</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>hello@aicareernavigator.com</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 AI Career Navigator. All rights reserved.</p>
+  </footer>
+</body>
+</html>

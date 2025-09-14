@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome - AI Career Navigator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo"><a href="index.html" style="color: white; text-decoration: none;">AI Career Navigator</a></h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#careers">Careers</a></li>
+        <li><a href="#" onclick="logout()" class="btn-secondary">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <div class="welcome-container">
+      <div class="welcome-card">
+        <div class="welcome-header">
+          <div class="welcome-icon">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <h2 id="welcomeMessage">Welcome, User! 👋</h2>
+          <p id="welcomeSubtext">You're ready to start your AI career journey 🚀</p>
+        </div>
+
+        <div class="welcome-content">
+          <div class="user-info">
+            <div class="info-item">
+              <i class="fas fa-user"></i>
+              <span id="userName">Loading...</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-graduation-cap"></i>
+              <span id="userCategory">Loading...</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-building"></i>
+              <span id="userInstitution">Loading...</span>
+            </div>
+          </div>
+
+          <div class="welcome-actions">
+            <a href="assessment.html" class="btn-start-assessment">
+              <i class="fas fa-play"></i>
+              Start Assessment
+            </a>
+            <a href="index.html" class="btn-secondary-action">
+              <i class="fas fa-home"></i>
+              Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Check if user is logged in
+    function checkUserLogin() {
+      const user = localStorage.getItem('currentUser');
+      if (!user) {
+        // No user found, redirect to signup
+        window.location.href = 'signup.html';
+        return null;
+      }
+      return JSON.parse(user);
+    }
+
+    // Display user information
+    function displayUserInfo(user) {
+      document.getElementById('welcomeMessage').textContent = `Welcome, ${user.name}! 👋`;
+      
+      // Format category display
+      const categoryDisplay = user.category.charAt(0).toUpperCase() + user.category.slice(1);
+      document.getElementById('userCategory').textContent = categoryDisplay;
+      
+      // Display institution name
+      document.getElementById('userInstitution').textContent = user.institutionName;
+      
+      // Show additional info based on category
+      const userInfo = document.querySelector('.user-info');
+      
+      if (user.category === 'school' && user.passingYear) {
+        const passingYearItem = document.createElement('div');
+        passingYearItem.className = 'info-item';
+        passingYearItem.innerHTML = `<i class="fas fa-calendar"></i><span>Passing Year: ${user.passingYear}</span>`;
+        userInfo.appendChild(passingYearItem);
+      } else if (user.category === 'college' && user.graduationYear) {
+        const graduationYearItem = document.createElement('div');
+        graduationYearItem.className = 'info-item';
+        graduationYearItem.innerHTML = `<i class="fas fa-calendar"></i><span>Graduation Year: ${user.graduationYear}</span>`;
+        userInfo.appendChild(graduationYearItem);
+      } else if (user.category === 'professional' && user.experienceLevel) {
+        const experienceItem = document.createElement('div');
+        experienceItem.className = 'info-item';
+        experienceItem.innerHTML = `<i class="fas fa-briefcase"></i><span>Experience: ${user.experienceLevel}</span>`;
+        userInfo.appendChild(experienceItem);
+      }
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'index.html';
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = checkUserLogin();
+      if (user) {
+        displayUserInfo(user);
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
